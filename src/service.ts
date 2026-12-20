@@ -37,12 +37,13 @@ export function createNoteService({ repository, clock, ids }: NoteServiceDepende
       await repository.update(id, { content, updatedAt: clock.now(), isNew: false });
     },
 
+    // Pinning is not an edit: it never changes updatedAt (#252).
     async setPinned(id: string, pinned: boolean): Promise<void> {
-      await repository.update(id, { pinned, updatedAt: clock.now() });
+      await repository.update(id, { pinned });
     },
 
     async setTagPinned(id: string, tagPinned: boolean): Promise<void> {
-      await repository.update(id, { tagPinned, updatedAt: clock.now() });
+      await repository.update(id, { tagPinned });
     },
   };
 }

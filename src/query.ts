@@ -14,8 +14,13 @@ export function matchesQuery(note: Pick<Note, "content">, query: string): boolea
     : lower.includes(part.toLowerCase()));
 }
 
+/** Last modified first, ties by creation (notedude2 spec: Behaviors, Sort order, #252). */
+function byModified(a: Note, b: Note): number {
+  return b.updatedAt - a.updatedAt || b.createdAt - a.createdAt;
+}
+
 function idleSort(a: Note, b: Note): number {
-  return Number(b.pinned) - Number(a.pinned) || b.createdAt - a.createdAt;
+  return Number(b.pinned) - Number(a.pinned) || byModified(a, b);
 }
 
 export function queryNotes(notes: readonly Note[], query = ""): NoteQueryResult {
@@ -34,10 +39,10 @@ export function queryNotes(notes: readonly Note[], query = ""): NoteQueryResult 
       const firstTag = extractTagNames(note.content)[0];
       return note.tagPinned && firstTag !== undefined && queryTags.has(firstTag);
     };
-    return Number(isTagPinned(b)) - Number(isTagPinned(a)) || b.updatedAt - a.updatedAt;
+    return Number(isTagPinned(b)) - Number(isTagPinned(a)) || byModified(a, b);
   };
   return {
     active: matching.filter((note) => !isArchived(note)).sort(searchSort),
-    archived: matching.filter(isArchived).sort((a, b) => b.updatedAt - a.updatedAt),
+    archived: matching.filter(isArchived).sort(byModified),
   };
 }

@@ -22,6 +22,8 @@ const note = await service.create({ inheritedFromQuery: "#project planning" });
 const view = queryNotes(await repository.list(), "#project");
 ```
 
+The rules this package implements are in [docs/spec.md](docs/spec.md).
+
 ### Entry points
 
 | Import | What it is |
