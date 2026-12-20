@@ -1,7 +1,7 @@
 import type { Note } from "./note.ts";
 
 const TAG_RE = /#[\w-]+/g;
-const ARCHIVED_RE = /#archived(?=[\s,.]|$)/i;
+const ARCHIVED_RE = /(?<=^|\s)#archived(?=[\s,.]|$)/i;
 const TASK_TAG_RE = /#tasks-[\w-]+/i;
 const NON_INHERITABLE_TAGS = new Set(["#archived"]);
 
