@@ -26,7 +26,7 @@ const view = queryNotes(await repository.list(), "#project");
 
 | Import | What it is |
 | --- | --- |
-| `@notedude/core` | Domain core (notes, tags, query, actions, service) and the markdown engine (`parseNote`, shortcuts, rich-paste converter, attachment references). No DOM, no React. |
+| `@notedude/core` | Domain core (notes, tags, query, actions, service), the markdown engine (`parseNote`, shortcuts, rich-paste converter, attachment references) and the Topics core (blocks, passages, anchors, topic page checker, corrections; see [`docs/specs/topics.md`](docs/specs/topics.md)). No DOM, no React. |
 | `@notedude/core/ui` | React widgets and design tokens (`NoteList`, `NoteContent`, `SearchBar`, `HelpOverlay`, `CommandKeypad`, theme…). React and React DOM are peer dependencies. Re-exports the markdown helpers and `getNoteTitle` so an app needs one import. |
 | `@notedude/core/local` | File-backed repository for Node. |
 
