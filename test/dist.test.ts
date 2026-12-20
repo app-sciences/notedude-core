@@ -12,6 +12,18 @@ test("the root entry exposes the domain core and the markdown engine", async () 
   }
 });
 
+test("the root entry exposes the Topics core (#10)", async () => {
+  const core = await import("@notedude/core");
+  for (const name of [
+    "sha256Hex", "normalizeBlockText", "splitBlocks", "isShortNote", "wholeNoteGroup", "validateChunkGroups", "buildPassages",
+    "passageId", "makeAnchor", "resolveAnchor", "extractExactTokens", "parseTopicPage", "validateTopicPage",
+    "buildCorrectionState", "resolveTopicId", "applyCorrections", "topicInputHash", "maskSensitiveNumbers",
+  ]) {
+    assert.equal(typeof (core as Record<string, unknown>)[name], "function", name);
+  }
+  assert.equal(typeof (core as Record<string, unknown>).TOPIC_PAGE_JSON_SCHEMA, "object");
+});
+
 test("the ui entry exposes the widgets, the theme and the helpers the apps use", async () => {
   const ui = await import("@notedude/core/ui");
   for (const name of ["NoteList", "NoteContent", "NoteText", "SearchBar", "HelpOverlay", "CommandKeypad", "ThemeProvider", "useTheme", "AppShell", "parseNote", "getNoteTitle", "formatTimestamp"]) {
