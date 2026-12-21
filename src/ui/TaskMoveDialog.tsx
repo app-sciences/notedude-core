@@ -6,6 +6,8 @@ import { useTheme } from "./theme";
 export interface TaskMoveDialogProps {
   /** The task lists to choose from, in the order they should appear. */
   tags: string[];
+  /** What each list is called, by tag. A tag without a name shows as the tag alone. */
+  names?: Readonly<Record<string, string>>;
   /** Index of the keyboard-highlighted row. */
   selectedIndex: number;
   onSelect: (tag: string) => void;
@@ -19,6 +21,7 @@ export interface TaskMoveDialogProps {
  */
 export function TaskMoveDialog({
   tags,
+  names = {},
   selectedIndex,
   onSelect,
   onDismiss,
@@ -74,7 +77,11 @@ export function TaskMoveDialog({
               color: c.fg.default,
             }}
           >
-            {tag}
+            {names[tag] ? (
+              <>
+                {names[tag]} <span style={{ opacity: t.opacities.dim }}>{tag}</span>
+              </>
+            ) : tag}
           </div>
         ))}
       </div>

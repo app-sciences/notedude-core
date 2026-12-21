@@ -1,16 +1,18 @@
 import type { Note } from "./note.ts";
 import { extractTagNames, hasExactTag, isArchived } from "./tags.ts";
+import { canonicalTaskTag, tagSpellings } from "./taskLists.ts";
 
 export interface NoteQueryResult {
   readonly active: Note[];
   readonly archived: Note[];
 }
 
+/** Every word must appear, a `#tag` as a whole tag. A task list's tag also finds its old tags. */
 export function matchesQuery(note: Pick<Note, "content">, query: string): boolean {
   const parts = query.trim().split(/\s+/).filter(Boolean);
   const lower = note.content.toLowerCase();
   return parts.every((part) => part.startsWith("#")
-    ? hasExactTag(note.content, part)
+    ? tagSpellings(part).some((tag) => hasExactTag(note.content, tag))
     : lower.includes(part.toLowerCase()));
 }
 
@@ -32,7 +34,8 @@ export function queryNotes(notes: readonly Note[], query = ""): NoteQueryResult 
   const searchSort = (a: Note, b: Note): number => {
     const isTagPinned = (note: Note) => {
       const firstTag = extractTagNames(note.content)[0];
-      return note.tagPinned && firstTag !== undefined && queryTags.has(firstTag);
+      return note.tagPinned && firstTag !== undefined
+        && (queryTags.has(firstTag) || queryTags.has(canonicalTaskTag(firstTag)));
     };
     return Number(isTagPinned(b)) - Number(isTagPinned(a)) || b.updatedAt - a.updatedAt;
   };

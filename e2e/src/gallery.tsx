@@ -62,7 +62,8 @@ const SHORTCUTS: ShortcutSection[] = [
   ["etc", [["?", "show this"]]],
 ];
 
-const TASK_TAGS = ["#tasks-inbox", "#tasks-today", "#tasks-done"];
+const TASK_TAGS = ["#task", "#task-today", "#task-done"];
+const TASK_NAMES = { "#task": "backlog", "#task-today": "today", "#task-done": "done" };
 
 const NOTE_BODY =
   "A note with a link: https://example.com/notes\nand a second line below it.";
@@ -256,6 +257,7 @@ export default function UiGalleryPage() {
           <Stage height={260}>
             <TaskMoveDialog
               tags={TASK_TAGS}
+              names={TASK_NAMES}
               selectedIndex={1}
               onSelect={(tag) => setLastEvent(`task:${tag}`)}
               onDismiss={() => setLastEvent("task:dismiss")}

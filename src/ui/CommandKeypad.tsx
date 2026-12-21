@@ -22,7 +22,7 @@ interface PadButton extends PadKey {
 /**
  * Only keys that do something in idle state, grouped by what they do. There is deliberately no
  * alphabet: the point is a keyboard that cannot type into a note, only command one. `t` and
- * `d` are chord starters, so their second keys (`i t n l d m`) are on the pad too.
+ * `d` are chord starters, so their second keys (`b o t d m`) are on the pad too.
  */
 const ROWS: PadButton[][] = [
   [
@@ -46,7 +46,7 @@ const ROWS: PadButton[][] = [
   [
     { key: "t", aria: "task chord" },
     { key: "d", aria: "delete or theme chord" },
-    { key: "n", aria: "n" },
+    { key: "b", aria: "b" },
     { key: "l", aria: "l" },
     { key: "m", aria: "markdown source" },
     { key: "Escape", label: "esc", aria: "escape" },
