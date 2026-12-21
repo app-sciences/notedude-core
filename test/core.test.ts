@@ -20,7 +20,7 @@ test("derives display text without React", () => {
 test("tag changes are exact and archive is not inherited", () => {
   assert.deepEqual(inheritedTags("#Work #work #archived words #next-one"), ["#work", "#next-one"]);
   assert.equal(stripTag(appendTag("hello", "#archived"), "#archived"), "hello");
-  assert.equal(withTaskTag("hello #tasks-inbox", "#tasks-done"), "hello #tasks-done");
+  assert.equal(withTaskTag("hello #task", "#task-done"), "hello #task-done");
 });
 
 test("query separates archived notes and honors exact tags and pin rules", () => {

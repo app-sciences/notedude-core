@@ -16,7 +16,7 @@ import {
  * thin wrapper over these, so this is where the behaviour is actually pinned down.
  *
  * The `#tag` cases are not incidental: notedude stores archiving and task state as `#tags`
- * inside note content, so a parser that mistook `#tasks-today` for a heading would break
+ * inside note content, so a parser that mistook `#task-today` for a heading would break
  * filtering, the task lists, and `#archived`. See #156.
  */
 
@@ -34,19 +34,19 @@ test("a fourth level is not a heading — the free tier stops at three", () => {
 
 test("a hash with no space is a tag, not a heading", () => {
   assert.deepEqual(parseNote("#tag"), [{ kind: "text", text: "#tag" }]);
-  assert.deepEqual(parseNote("#tasks-today"), [{ kind: "text", text: "#tasks-today" }]);
+  assert.deepEqual(parseNote("#task-today"), [{ kind: "text", text: "#task-today" }]);
   assert.deepEqual(parseNote("#archived"), [{ kind: "text", text: "#archived" }]);
 });
 
 test("a tag trailing a line of prose stays prose", () => {
-  assert.deepEqual(parseNote("buy milk #tasks-today"), [
-    { kind: "text", text: "buy milk #tasks-today" },
+  assert.deepEqual(parseNote("buy milk #task-today"), [
+    { kind: "text", text: "buy milk #task-today" },
   ]);
 });
 
 test("a heading may itself contain a tag", () => {
-  assert.deepEqual(parseNote("## Groceries #tasks-today"), [
-    { kind: "heading", level: 2, text: "Groceries #tasks-today" },
+  assert.deepEqual(parseNote("## Groceries #task-today"), [
+    { kind: "heading", level: 2, text: "Groceries #task-today" },
   ]);
 });
 

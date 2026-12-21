@@ -93,13 +93,13 @@ test("a bracket that is not a task box is ordinary item text", () => {
 // ---------------------------------------------------------------- tables
 
 test("a pipe table with alignment", () => {
-  const src = "| Name | Qty | Note |\n|:---|---:|:--:|\n| milk | 2 | #tasks-today |";
+  const src = "| Name | Qty | Note |\n|:---|---:|:--:|\n| milk | 2 | #task-today |";
   assert.deepEqual(parseNote(src, P), [
     {
       kind: "table",
       align: ["left", "right", "center"],
       header: ["Name", "Qty", "Note"],
-      rows: [["milk", "2", "#tasks-today"]],
+      rows: [["milk", "2", "#task-today"]],
     },
   ]);
 });
