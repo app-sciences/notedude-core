@@ -10,6 +10,9 @@ const OLD_TO_NEW: Record<string, string> = {
   "#tasks-nearterm": "#task",
   "#tasks-shortterm": "#task",
   "#tasks-longterm": "#task",
+  "#tasks-near-term": "#task",
+  "#tasks-short-term": "#task",
+  "#tasks-long-term": "#task",
   "#tasks-backlog": "#task",
   "#task-backlog": "#task",
   "#tasks-todo": "#task-todo",
@@ -77,6 +80,19 @@ test("a named list wins over a bare #task elsewhere in the note", () => {
   const note = "Sort #task tags #tasks-today";
   assert.deepEqual(findTaskTag(note), { tag: "#tasks-today", index: 16 });
   assert.equal(withTaskTag(note, "#task-done"), "Sort #task tags #task-done");
+});
+
+test("a standard list, in any spelling, wins over a list of the user's own, and only it is replaced", () => {
+  const note = "Plan the launch\n\n#tasks-acme #tasks-near-term";
+  assert.equal(taskTagOf(note), "#tasks-near-term");
+  const moved = withTaskTag(note, "#task-today");
+  assert.equal(moved, "Plan the launch\n\n#tasks-acme #task-today");
+  assert.equal(withTaskTag(moved, "#tasks-near-term"), note, "undo puts the old tag back");
+  assert.equal(withoutTaskTag(moved), "Plan the launch\n\n#tasks-acme");
+
+  assert.equal(taskTagOf("Plan the launch #tasks-acme #task"), "#task");
+  assert.equal(withTaskTag("Plan the launch #tasks-acme #task", "#task-todo"), "Plan the launch #tasks-acme #task-todo");
+  assert.equal(taskTagOf("Plan the launch #tasks-acme"), "#tasks-acme", "a list of the user's own still counts by itself");
 });
 
 test("moving a note replaces its tag in place, old spelling or new, and undo puts it back", () => {
