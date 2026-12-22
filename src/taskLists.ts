@@ -24,7 +24,11 @@ export const TASK_LISTS: readonly TaskList[] = [
   {
     name: "backlog",
     tag: "#task",
-    aliases: ["#task-backlog", "#tasks-backlog", "#tasks-inbox", "#tasks-nearterm", "#tasks-shortterm", "#tasks-longterm"],
+    aliases: [
+      "#task-backlog", "#tasks-backlog", "#tasks-inbox",
+      "#tasks-nearterm", "#tasks-shortterm", "#tasks-longterm",
+      "#tasks-near-term", "#tasks-short-term", "#tasks-long-term",
+    ],
   },
   { name: "todo", tag: "#task-todo", aliases: ["#tasks-todo"] },
   { name: "today", tag: "#task-today", aliases: ["#tasks-today"] },
@@ -47,14 +51,20 @@ export function tagSpellings(tag: string): readonly string[] {
 
 // A tag starts a word: `example.com/page#task-3` is a link, not a task. `#tasks` alone was
 // never a list and still is not.
-const NAMED_LIST_RE = /(?<![\w/])#tasks?-[\w-]+/i;
+const NAMED_LIST_RE = /(?<![\w/])#tasks?-[\w-]+/gi;
 const BACKLOG_RE = /(?<![\w/])#task(?![\w-])/i;
 
 /**
- * Where the note's list tag is, or null when the note is not a task. A named list wins over a
- * bare `#task` elsewhere in the text, which people also used as an ordinary tag before #307.
+ * Where the note's list tag is, or null when the note is not a task. When there are several:
+ *
+ * 1. A named standard list, in any spelling. It beats a bare `#task`, which people also used as
+ *    an ordinary tag before #307.
+ * 2. A bare `#task`.
+ * 3. A list of the user's own. People use these beside a standard list, as a project tag
+ *    (`#tasks-acme #tasks-near-term`), so moving the note must not overwrite them.
  */
 export function findTaskTag(content: string): { tag: string; index: number } | null {
-  const m = NAMED_LIST_RE.exec(content) ?? BACKLOG_RE.exec(content);
+  const named = [...content.matchAll(NAMED_LIST_RE)];
+  const m = named.find(([tag]) => BY_TAG.has(canonicalTaskTag(tag))) ?? BACKLOG_RE.exec(content) ?? named[0];
   return m ? { tag: m[0], index: m.index } : null;
 }
