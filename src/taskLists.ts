@@ -26,11 +26,10 @@ export const TASK_LISTS: readonly TaskList[] = [
     tag: "#task",
     aliases: [
       "#task-backlog", "#tasks-backlog", "#tasks-inbox",
-      "#tasks-nearterm", "#tasks-shortterm", "#tasks-longterm",
-      "#tasks-near-term", "#tasks-short-term", "#tasks-long-term",
+      "#tasks-shortterm", "#tasks-longterm", "#tasks-short-term", "#tasks-long-term",
     ],
   },
-  { name: "todo", tag: "#task-todo", aliases: ["#tasks-todo"] },
+  { name: "todo", tag: "#task-todo", aliases: ["#tasks-todo", "#tasks-nearterm", "#tasks-near-term"] },
   { name: "today", tag: "#task-today", aliases: ["#tasks-today"] },
   { name: "done", tag: "#task-done", aliases: ["#tasks-done"] },
 ];
