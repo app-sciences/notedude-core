@@ -10,7 +10,7 @@
  *
  * Two rules earn their keep:
  *
- * - A marker needs a space after it. `#tasks-today` and `#archived` are how this app stores
+ * - A marker needs a space after it. `#task-today` and `#archived` are how this app stores
  *   task state and archiving, so a parser that read `#` as a heading would quietly break
  *   filtering and the task lists.
  * - Nothing here imports React or the tokens, so it is unit-testable under `node --test`.
