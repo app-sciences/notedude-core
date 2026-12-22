@@ -7,10 +7,10 @@ const matches = (content: string, query: string) => matchesQuery({ content }, qu
 
 const OLD_TO_NEW: Record<string, string> = {
   "#tasks-inbox": "#task",
-  "#tasks-nearterm": "#task",
+  "#tasks-nearterm": "#task-todo",
   "#tasks-shortterm": "#task",
   "#tasks-longterm": "#task",
-  "#tasks-near-term": "#task",
+  "#tasks-near-term": "#task-todo",
   "#tasks-short-term": "#task",
   "#tasks-long-term": "#task",
   "#tasks-backlog": "#task",
